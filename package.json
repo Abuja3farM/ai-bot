@@ -1,0 +1,19 @@
+{
+  "name": "deepseek-telegram-bot-pro",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "docx": "^9.2.0",
+    "dotenv": "^16.4.5",
+    "mammoth": "^1.8.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "pdf-parse": "^1.1.1",
+    "pdfkit": "^0.15.0",
+    "tesseract.js": "^5.1.0",
+    "xlsx": "^0.18.5"
+  }
+}

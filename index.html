@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لوحة التحكم</title>
+<style>
+body { font-family: Arial; background:#111; color:#fff; padding:20px }
+table { width:100%; border-collapse: collapse }
+td,th { border:1px solid #444; padding:8px; text-align:center }
+button { padding:5px 10px; cursor:pointer }
+</style>
+</head>
+<body>
+
+<h2>📊 لوحة تحكم البوت</h2>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>الخطة</th>
+<th>ينتهي</th>
+<th>حذف</th>
+</tr>
+</thead>
+<tbody id="users"></tbody>
+</table>
+
+<script>
+async function loadUsers() {
+  const res = await fetch("/api/users");
+  const users = await res.json();
+  const tbody = document.getElementById("users");
+  tbody.innerHTML = "";
+
+  for (const id in users) {
+    tbody.innerHTML += `
+      <tr>
+        <td>${id}</td>
+        <td>${users[id].plan}</td>
+        <td>${users[id].expiresAt}</td>
+        <td><button onclick="del('${id}')">❌</button></td>
+      </tr>`;
+  }
+}
+
+async function del(id) {
+  await fetch("/api/user/" + id, { method: "DELETE" });
+  loadUsers();
+}
+
+loadUsers();
+</script>
+
+</body>
+</html>

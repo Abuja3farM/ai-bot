@@ -1,0 +1,25 @@
+{
+  "__admin_state__": {},
+  "6064896064": {
+    "plan": "month",
+    "expiresAt": "2026-03-14",
+    "mode": "auto",
+    "devMode": false,
+    "boostNext": false,
+    "uploads": [],
+    "bonuses": [
+      {
+        "from": "2026-02-01",
+        "to": "2026-03-22",
+        "msgs": 500
+      }
+    ],
+    "daily": {
+      "date": "2026-03-02",
+      "msgs": 3,
+      "files": 0,
+      "ocr": 0,
+      "voice": 1
+    }
+  }
+}
